@@ -198,7 +198,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
     <a class="btn" href="https://forms.gle/TzibqK4MDr1w1wan6" target="_blank" rel="noopener">면접 가능 시간 구글폼 열기</a>
   </div>
   <div class="only-editor">
-    <p><strong>포트폴리오(만든 영상)를 iseo@churrylab.com으로 11월 22일(일) 22시까지 보내 주세요.</strong></p>
+    <p><strong>포트폴리오(만든 영상)를 iseo@churrylab.com으로 보내 주세요.</strong></p>
   </div>
 </section>
 
@@ -216,8 +216,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
   </div>
   <div class="only-editor">
     <div class="r"><div class="k">포트폴리오</div><div class="v">제작 영상들을 iseo@churrylab.com으로 메일 제출 (필수)</div></div>
-    <div class="r"><div class="k">지원서 마감</div><div class="v">11월 22일(일) 22시</div></div>
-    <div class="r"><div class="k">최종 결과 발표</div><div class="v">11월 30일(월)</div></div>
+    <div class="r"><div class="k">모집 방식</div><div class="v">상시 모집</div></div>
   </div>
 </div>
 
@@ -379,7 +378,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
       <p class="err"></p>
     </div>
     <div class="note only-editor f" id="f-portfolioSent">
-      <dl><dt>포트폴리오</dt><dd>만든 영상을 <b>iseo@churrylab.com</b>으로 11월 22일(일) 22시까지 메일로 보내 주세요.</dd></dl>
+      <dl><dt>포트폴리오</dt><dd>만든 영상을 <b>iseo@churrylab.com</b>으로 메일로 보내 주세요.</dd></dl>
       <hr>
       <label class="chk"><input type="checkbox" id="portfolioSent"><span>포트폴리오(만든 영상)를 iseo@churrylab.com으로 메일로 보냈습니다.</span></label>
       <p class="err"></p>
@@ -421,6 +420,7 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
   $('lnkA').href = base + '?role=assist'; $('lnkR').href = base + '?role=research'; $('lnkE').href = base + '?role=editor';
   if (role) $('h1').textContent = ({ assist: '현장 조교', research: '연구원', editor: '영상 편집자' }[role]) + ' 지원서';
   else $('h1').textContent = '지원서';
+  if (role === 'editor') $('mDead').textContent = '상시 모집'; // 12-09 영상 편집자 상시 모집
   if (role === 'research') { $('mDead').textContent = '상시 모집'; $('period').placeholder = '시작~끝 · 예: 2027.01 ~ 2027.06'; }
   document.title = role ? $('h1').textContent + ' · 2027 2차 모집' : '2027 2차 모집 지원서';
   if (BOOT.closed) show('closed'); else if (!role) show('start'); else show('formWrap');
