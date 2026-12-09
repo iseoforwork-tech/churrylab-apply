@@ -14,6 +14,8 @@ body{margin:0;background:var(--bg);color:var(--navy);font:400 16px/1.55 Pretenda
 [hidden]{display:none!important}
 body[data-role=assist] .only-editor{display:none!important}
 body[data-role=editor] .only-assist{display:none!important}
+body[data-role=research] .only-editor,body[data-role=research] .no-research{display:none!important}
+body:not([data-role=research]) .only-research{display:none!important}
 a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
 
@@ -154,7 +156,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 .pick a b{display:block;font-size:20px;font-weight:800}
 .pick a span{display:block;margin-top:2px;font-size:14px;color:var(--sub)}
 .pick a:hover{background:var(--navy);color:#fff}.pick a:hover span{color:#C9CEEA}
-@media(min-width:640px){h1{font-size:34px}.pick{grid-template-columns:1fr 1fr}.screen{padding:36px 32px}}
+@media(min-width:640px){h1{font-size:34px}.pick{grid-template-columns:repeat(3,1fr)}.screen{padding:36px 32px}}
 @media(min-width:640px){.head .meta{position:absolute;right:0;top:0;margin:0}.head{position:relative}}
 </style>
 </head>
@@ -163,9 +165,9 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 
 <header class="head" id="head">
   <img class="brand" alt="이규철 과학 연구소" width="96" height="56" src="data:image/png;base64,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">
-  <p class="eyebrow">2027 이규철 과학연구소 · 현장 조교 &amp; 영상 편집자 채용</p>
+  <p class="eyebrow">2027 이규철 과학연구소 · 현장 조교 · 연구원 &amp; 영상 편집자 채용</p>
   <div class="titlerow"><h1 id="h1">지원서</h1><span class="chip-s">2차 모집</span></div>
-  <dl class="meta"><dt>문의</dt><dd><a href="mailto:iseo@churrylab.com">iseo@churrylab.com</a><br><a href="tel:010-5555-9375">010-5555-9375</a></dd><dt>마감</dt><dd>11월 22일(일) 22시</dd></dl>
+  <dl class="meta"><dt>문의</dt><dd><a href="mailto:iseo@churrylab.com">iseo@churrylab.com</a><br><a href="tel:010-5555-9375">010-5555-9375</a></dd><dt>마감</dt><dd id="mDead">11월 22일(일) 22시</dd></dl>
 </header>
 
 <!-- 역할 고르기 -->
@@ -174,6 +176,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
   <p>지원할 자리를 골라 주세요.</p>
   <div class="pick">
     <a id="lnkA" href="?role=assist"><b>현장 조교</b><span>2027학년도 수능 응시자 · 특화 과목 수업 조교</span></a>
+    <a id="lnkR" href="?role=research"><b>연구원</b><span>특화 과목 · 주당 가능 시간 · 상시 모집</span></a>
     <a id="lnkE" href="?role=editor"><b>영상 편집자</b><span>포트폴리오(만든 영상) 메일 제출</span></a>
   </div>
 </section>
@@ -187,7 +190,10 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 <!-- 접수 끝 -->
 <section class="screen" id="done" hidden>
   <h2>접수됐습니다</h2>
-  <div class="only-assist">
+  <div class="only-research">
+    <p><strong>지원서가 접수됐습니다. 지원해 주셔서 감사합니다.</strong></p>
+  </div>
+  <div class="only-assist no-research">
     <p><strong>면접 가능 시간 구글폼도 11월 22일(일) 22시까지 내 주세요.</strong></p>
     <a class="btn" href="https://forms.gle/TzibqK4MDr1w1wan6" target="_blank" rel="noopener">면접 가능 시간 구글폼 열기</a>
   </div>
@@ -198,7 +204,10 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 
 <main id="formWrap" hidden>
 <div class="info" id="info">
-  <div class="only-assist">
+  <div class="only-research">
+    <div class="r"><div class="k">모집 방식</div><div class="v">상시 모집</div></div>
+  </div>
+  <div class="only-assist no-research">
     <div class="r"><div class="k">지원 자격</div><div class="v">2027학년도 대학수학능력시험 응시자</div></div>
     <div class="r"><div class="k">지원서 마감</div><div class="v">11월 22일(일) 22시</div></div>
     <div class="r"><div class="k">면접</div><div class="v">11월 28일(토) ~ 29일(일)<br><a class="lnk" href="https://forms.gle/TzibqK4MDr1w1wan6" target="_blank" rel="noopener">가능 시간 구글폼 제출하기<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
@@ -262,12 +271,13 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
       </div>
       <p class="err"></p>
     </div>
+    <div class="f only-research" id="f-weekly"><label for="weekly">주당 가능 시간 <span class="req">필수</span></label><input type="text" id="weekly" inputmode="numeric" maxlength="2" placeholder="숫자만 · 예: 10 (시간)"><p class="err"></p></div>
     <div class="f" id="f-period"><label for="period">근무 가능 기간 <span class="req">필수</span></label><input type="text" id="period" maxlength="100" placeholder="월, 년 단위로 기입"><p class="err"></p></div>
   </div>
 </section>
 
 <!-- 가능한 수업 시간 -->
-<section class="sec only-assist">
+<section class="sec only-assist no-research">
   <h2>가능한 수업 시간 <span class="side">가능한 시간에 모두 표시해 주세요</span></h2>
   <div class="card f" id="f-slots">
     <div class="slots" id="slots">
@@ -284,9 +294,9 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 
 <!-- 성적 · 경력 · 자기소개 -->
 <section class="sec">
-  <h2><span class="only-assist">성적 · 경력 · 자기소개</span><span class="only-editor">경력 · 자기소개</span></h2>
+  <h2><span class="only-assist no-research">성적 · 경력 · 자기소개</span><span class="only-research">경력 · 자기소개</span><span class="only-editor">경력 · 자기소개</span></h2>
   <div class="card stack">
-    <div class="f only-assist" id="f-csat">
+    <div class="f only-assist no-research" id="f-csat">
       <div class="lab">수능 응시 <span class="req">필수</span></div>
       <label class="chk"><input type="checkbox" id="csat"><span>응시함</span></label>
       <p class="hint" style="margin:0">2027학년도 수능 응시자만 지원 가능</p>
@@ -294,7 +304,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
     </div>
 
     <div class="only-assist stack" id="scoreBox">
-      <div class="f" id="f-scores">
+      <div class="f no-research" id="f-scores">
         <div class="lab">성적</div>
         <div class="stack">
           <div class="f"><label for="naesin">내신</label><input type="text" id="naesin" maxlength="200" placeholder="특화 과목 성적 (과목 · 시험 · 등급)"></div>
@@ -303,7 +313,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
         </div>
         <p class="err"></p>
       </div>
-      <div class="f" id="f-proof">
+      <div class="f no-research" id="f-proof">
         <div class="lab">성적 증빙 <span class="req">필수</span></div>
         <p class="hint">꼭 낼 것: 2027학년도 수능 응시표, 수능 가채점 결과<br>있으면 함께: 내신 성적표, 모의고사 성적표<br>이미지나 PDF · 파일당 10MB 이하 · 5개까지</p>
         <label class="fbtn"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>파일 추가<input class="vh" type="file" id="proofIn" accept="image/*,application/pdf,.pdf,.heic,.heif" multiple></label>
@@ -340,7 +350,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 <section class="sec">
   <h2>확인과 동의 <span class="side">개인정보 보호법 제15조</span></h2>
   <div class="card">
-    <div class="note only-assist f" id="f-scoreAck">
+    <div class="note only-assist no-research f" id="f-scoreAck">
       <dl><dt>성적 증빙</dt><dd>지원할 때는 수능 응시표와 가채점 결과(내신·모의고사 성적표가 있으면 함께)로 성적을 확인합니다. 수능 성적표가 나오면(12월 11일 성적 통지) 정해진 기한까지 반드시 제출해야 하며, 제출하지 못하면 선발되었더라도 합격이 취소됩니다.</dd></dl>
       <hr>
       <label class="chk"><input type="checkbox" id="scoreAck"><span>위 내용을 확인했으며, 수능 성적표를 기한 안에 제출하지 못하면 합격이 취소되는 데 동의합니다.</span></label>
@@ -348,8 +358,8 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
     </div>
     <div class="note f" id="f-consent">
       <dl>
-        <dt>수집 목적</dt><dd><span class="only-assist">현장 조교 채용 전형 진행과 지원자 연락</span><span class="only-editor">영상 편집자 채용 전형 진행과 지원자 연락</span></dd>
-        <dt>수집 항목</dt><dd><span class="only-assist">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 고등학교, 대학교 · 학과 · 학년(학번), 특화 과목, 근무 가능 기간, 가능한 수업 시간, 성적, 성적 증빙 자료, 경력, 경력 증빙 자료</span><span class="only-editor">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 대학교 · 학과 · 학년(학번), 근무 가능 기간, 경력, 포트폴리오</span></dd>
+        <dt>수집 목적</dt><dd><span class="only-assist no-research">현장 조교 채용 전형 진행과 지원자 연락</span><span class="only-research">연구원 채용 전형 진행과 지원자 연락</span><span class="only-editor">영상 편집자 채용 전형 진행과 지원자 연락</span></dd>
+        <dt>수집 항목</dt><dd><span class="only-research">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 고등학교, 대학교 · 학과 · 학년(학번), 특화 과목, 주당 가능 시간, 근무 가능 기간, 경력, 경력 증빙 자료</span><span class="only-assist no-research">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 고등학교, 대학교 · 학과 · 학년(학번), 특화 과목, 근무 가능 기간, 가능한 수업 시간, 성적, 성적 증빙 자료, 경력, 경력 증빙 자료</span><span class="only-editor">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 대학교 · 학과 · 학년(학번), 근무 가능 기간, 경력, 포트폴리오</span></dd>
         <dt>보유 기간</dt><dd>채용 전형이 끝난 날부터 3개월 보관한 뒤 파기</dd>
         <dt>거부 권리</dt><dd>동의하지 않을 수 있습니다. 다만 동의하지 않으면 지원서 접수와 전형 진행이 어렵습니다.</dd>
       </dl>
@@ -362,7 +372,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
       </div>
       <p class="err"></p>
     </div>
-    <div class="note only-assist f" id="f-formDone">
+    <div class="note only-assist no-research f" id="f-formDone">
       <dl><dt>면접 시간</dt><dd>구글폼으로 따로 받습니다.<br><a class="lnk" href="https://forms.gle/TzibqK4MDr1w1wan6" target="_blank" rel="noopener">구글폼 열기<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></dd></dl>
       <hr>
       <label class="chk"><input type="checkbox" id="formDone"><span>면접 가능 시간 구글폼을 제출했습니다.</span></label>
@@ -392,7 +402,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 </div>
 
 <script>
-var BOOT = (function () { var r = new URLSearchParams(location.search).get('role'); if (r !== 'assist' && r !== 'editor') r = ''; return { role: r, base: location.pathname, closed: false }; })();
+var BOOT = (function () { var r = new URLSearchParams(location.search).get('role'); if (r !== 'assist' && r !== 'editor' && r !== 'research') r = ''; var CLOSED = { assist: false, editor: false, research: false }; return { role: r, base: location.pathname, closed: r ? CLOSED[r] : (CLOSED.assist && CLOSED.editor && CLOSED.research) }; })();
 var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-cQu6Y4a1jo5QR7JootcMTldPdLeQLYEd6agzCiSw/exec';
 (function () {
   var role = BOOT.role, MAXB = 10 * 1024 * 1024;
@@ -408,9 +418,10 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
   /* 첫 화면 정하기 */
   document.body.setAttribute('data-role', role || '');
   var base = BOOT.base || '';
-  $('lnkA').href = base + '?role=assist'; $('lnkE').href = base + '?role=editor';
-  if (role) $('h1').textContent = (role === 'assist' ? '현장 조교' : '영상 편집자') + ' 지원서';
+  $('lnkA').href = base + '?role=assist'; $('lnkR').href = base + '?role=research'; $('lnkE').href = base + '?role=editor';
+  if (role) $('h1').textContent = ({ assist: '현장 조교', research: '연구원', editor: '영상 편집자' }[role]) + ' 지원서';
   else $('h1').textContent = '지원서';
+  if (role === 'research') { $('mDead').textContent = '상시 모집'; $('period').placeholder = '시작~끝 · 예: 2027.01 ~ 2027.06'; }
   document.title = role ? $('h1').textContent + ' · 2027 2차 모집' : '2027 2차 모집 지원서';
   if (BOOT.closed) show('closed'); else if (!role) show('start'); else show('formWrap');
 
@@ -421,6 +432,7 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
   $('form').addEventListener('input', function (e) { var w = e.target.closest('.f[id^="f-"]'); if (w) clearErr(w); });
   $('form').addEventListener('change', function (e) { var w = e.target.closest('.f[id^="f-"]'); if (w) clearErr(w); });
   $('intro').addEventListener('input', function () { $('cnt').textContent = this.value.length; });
+  $('weekly').addEventListener('input', function () { var d = this.value.replace(/\D/g, '').slice(0, 2); if (d !== this.value) this.value = d; });
   $('birth').addEventListener('input', function () { var d = this.value.replace(/\D/g, '').slice(0, 4); if (d !== this.value) this.value = d; });
 
   /* 경력 줄 */
@@ -500,6 +512,7 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
       function g(c) { return (r.querySelector('.' + c).value || '').trim(); }
       d.career.push({ p: g('cp'), o: g('co'), r: g('cr') });
     });
+    if (role === 'research') { d.school = val('school'); d.subjects = checked('subjects'); d.weekly = val('weekly'); }
     if (role === 'assist') {
       d.school = val('school'); d.subjects = checked('subjects'); d.slots = checked('slots'); d.csat = $('csat').checked;
       d.naesin = val('naesin'); d.mogo = val('mogo'); d.gachae = val('gachae'); d.scoreAck = $('scoreAck').checked; d.formDone = $('formDone').checked;
@@ -515,11 +528,12 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
     if (/[^\d\s\-]/.test(d.phone) || dg.length < 9 || dg.length > 11 || dg.charAt(0) !== '0') e('phone', '연락처를 숫자로 정확히 적어 주세요. 예: 010-1234-5678');
     if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(d.email)) e('email', '이메일 형식이 맞지 않아요.');
     if (!d.region) e('region', '거주 지역을 적어 주세요.');
-    if (role === 'assist' && !d.school) e('school', '고등학교를 적어 주세요.');
+    if ((role === 'assist' || role === 'research') && !d.school) e('school', '고등학교를 적어 주세요.');
     if (!FILES.photo.length) e('photo', '사진을 1장 올려 주세요.');
-    if (role === 'assist') {
+    if (role === 'assist' || role === 'research') {
       if (!d.subjects.length) e('subjects', '특화 과목을 하나 이상 골라 주세요.');
     }
+    if (role === 'research' && (!/^\d{1,2}$/.test(d.weekly) || +d.weekly < 1 || +d.weekly > 80)) e('weekly', '주당 가능 시간을 1~80 사이 숫자로 적어 주세요.');
     if (!d.period) e('period', '근무 가능 기간을 적어 주세요.');
     if (role === 'assist') {
       if (!d.slots.length) e('slots', '가능한 수업 시간을 하나 이상 골라 주세요.');
@@ -613,6 +627,7 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
           if (pi && photoSrc) { var ph = doc.createElement('div'); ph.className = 'capph'; ph.style.backgroundImage = 'url("' + photoSrc + '")'; pi.parentNode.replaceChild(ph, pi); }
           /* 숨긴 칸(다른 지원서용)은 빼야 칸 번호가 화면과 같게 매겨짐 · 값 옮긴 뒤에 뺌 */
           all('.sec.only-' + (role === 'editor' ? 'assist' : 'editor')).forEach(function (e) { e.parentNode.removeChild(e); });
+          if (role === 'research') all('.sec.no-research').forEach(function (e) { e.parentNode.removeChild(e); });
           /* html2canvas는 숨긴 칸까지 번호를 세어 미리 적어 둠 · 보이는 순서대로 다시 적음 */
           all('.sec>h2').forEach(function (h, i) { var p = h.querySelector('html2canvaspseudoelement'); if (p) p.textContent = String(i + 1); });
           var wr = w.getBoundingClientRect(); cssW = wr.width;
