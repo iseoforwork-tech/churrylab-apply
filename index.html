@@ -294,9 +294,9 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 
 <!-- 성적 · 경력 · 자기소개 -->
 <section class="sec">
-  <h2><span class="only-assist no-research">성적 · 경력 · 자기소개</span><span class="only-research">경력 · 자기소개</span><span class="only-editor">경력 · 자기소개</span></h2>
+  <h2><span class="only-assist">성적 · 경력 · 자기소개</span><span class="only-editor">경력 · 자기소개</span></h2>
   <div class="card stack">
-    <div class="f only-assist no-research" id="f-csat">
+    <div class="f only-assist" id="f-csat">
       <div class="lab">수능 응시 <span class="req">필수</span></div>
       <label class="chk"><input type="checkbox" id="csat"><span>응시함</span></label>
       <p class="hint" style="margin:0">2027학년도 수능 응시자만 지원 가능</p>
@@ -304,7 +304,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
     </div>
 
     <div class="only-assist stack" id="scoreBox">
-      <div class="f no-research" id="f-scores">
+      <div class="f" id="f-scores">
         <div class="lab">성적</div>
         <div class="stack">
           <div class="f"><label for="naesin">내신</label><input type="text" id="naesin" maxlength="200" placeholder="특화 과목 성적 (과목 · 시험 · 등급)"></div>
@@ -313,7 +313,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
         </div>
         <p class="err"></p>
       </div>
-      <div class="f no-research" id="f-proof">
+      <div class="f" id="f-proof">
         <div class="lab">성적 증빙 <span class="req">필수</span></div>
         <p class="hint">꼭 낼 것: 2027학년도 수능 응시표, 수능 가채점 결과<br>있으면 함께: 내신 성적표, 모의고사 성적표<br>이미지나 PDF · 파일당 10MB 이하 · 5개까지</p>
         <label class="fbtn"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>파일 추가<input class="vh" type="file" id="proofIn" accept="image/*,application/pdf,.pdf,.heic,.heif" multiple></label>
@@ -350,7 +350,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
 <section class="sec">
   <h2>확인과 동의 <span class="side">개인정보 보호법 제15조</span></h2>
   <div class="card">
-    <div class="note only-assist no-research f" id="f-scoreAck">
+    <div class="note only-assist f" id="f-scoreAck">
       <dl><dt>성적 증빙</dt><dd>지원할 때는 수능 응시표와 가채점 결과(내신·모의고사 성적표가 있으면 함께)로 성적을 확인합니다. 수능 성적표가 나오면(12월 11일 성적 통지) 정해진 기한까지 반드시 제출해야 하며, 제출하지 못하면 선발되었더라도 합격이 취소됩니다.</dd></dl>
       <hr>
       <label class="chk"><input type="checkbox" id="scoreAck"><span>위 내용을 확인했으며, 수능 성적표를 기한 안에 제출하지 못하면 합격이 취소되는 데 동의합니다.</span></label>
@@ -359,7 +359,7 @@ input:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px;bord
     <div class="note f" id="f-consent">
       <dl>
         <dt>수집 목적</dt><dd><span class="only-assist no-research">현장 조교 채용 전형 진행과 지원자 연락</span><span class="only-research">연구원 채용 전형 진행과 지원자 연락</span><span class="only-editor">영상 편집자 채용 전형 진행과 지원자 연락</span></dd>
-        <dt>수집 항목</dt><dd><span class="only-research">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 고등학교, 대학교 · 학과 · 학년(학번), 특화 과목, 주당 가능 시간, 근무 가능 기간, 경력, 경력 증빙 자료</span><span class="only-assist no-research">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 고등학교, 대학교 · 학과 · 학년(학번), 특화 과목, 근무 가능 기간, 가능한 수업 시간, 성적, 성적 증빙 자료, 경력, 경력 증빙 자료</span><span class="only-editor">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 대학교 · 학과 · 학년(학번), 근무 가능 기간, 경력, 포트폴리오</span></dd>
+        <dt>수집 항목</dt><dd><span class="only-research">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 고등학교, 대학교 · 학과 · 학년(학번), 특화 과목, 주당 가능 시간, 근무 가능 기간, 성적, 성적 증빙 자료, 경력, 경력 증빙 자료</span><span class="only-assist no-research">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 고등학교, 대학교 · 학과 · 학년(학번), 특화 과목, 근무 가능 기간, 가능한 수업 시간, 성적, 성적 증빙 자료, 경력, 경력 증빙 자료</span><span class="only-editor">이름, 출생년도, 연락처, 이메일, 거주 지역, 사진, 대학교 · 학과 · 학년(학번), 근무 가능 기간, 경력, 포트폴리오</span></dd>
         <dt>보유 기간</dt><dd>채용 전형이 끝난 날부터 3개월 보관한 뒤 파기</dd>
         <dt>거부 권리</dt><dd>동의하지 않을 수 있습니다. 다만 동의하지 않으면 지원서 접수와 전형 진행이 어렵습니다.</dd>
       </dl>
@@ -514,8 +514,10 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
     });
     if (role === 'research') { d.school = val('school'); d.subjects = checked('subjects'); d.weekly = val('weekly'); }
     if (role === 'assist') {
-      d.school = val('school'); d.subjects = checked('subjects'); d.slots = checked('slots'); d.csat = $('csat').checked;
-      d.naesin = val('naesin'); d.mogo = val('mogo'); d.gachae = val('gachae'); d.scoreAck = $('scoreAck').checked; d.formDone = $('formDone').checked;
+      d.school = val('school'); d.subjects = checked('subjects'); d.slots = checked('slots'); d.formDone = $('formDone').checked;
+    }
+    if (role === 'assist' || role === 'research') {
+      d.csat = $('csat').checked; d.naesin = val('naesin'); d.mogo = val('mogo'); d.gachae = val('gachae'); d.scoreAck = $('scoreAck').checked;
     }
     return d;
   }
@@ -537,13 +539,15 @@ var API = 'https://script.google.com/macros/s/AKfycbzoXxu2VEfCa4d_NO_i0l3cEEWPD-
     if (!d.period) e('period', '근무 가능 기간을 적어 주세요.');
     if (role === 'assist') {
       if (!d.slots.length) e('slots', '가능한 수업 시간을 하나 이상 골라 주세요.');
+    }
+    if (role === 'assist' || role === 'research') {
       if (!d.csat) e('csat', '2027학년도 수능 응시자만 지원할 수 있어요.');
       if (!d.naesin && !d.mogo && !d.gachae) e('scores', '내신, 모의고사, 수능 가채점 가운데 하나 이상 적어 주세요.');
       if (!FILES.proof.length) e('proof', '수능 응시표와 가채점 결과를 올려 주세요.');
     }
     for (var i = 0; i < d.career.length; i++) { var c = d.career[i], n = (c.p ? 1 : 0) + (c.o ? 1 : 0) + (c.r ? 1 : 0); if (n && n < 3) { e('career', '경력은 기간, 기관, 맡은 일을 모두 적어 주세요.'); break; } }
     if (!d.intro) e('intro', '자기소개를 적어 주세요.');
-    if (role === 'assist' && !d.scoreAck) e('scoreAck', '성적 증빙 안내를 확인하고 체크해 주세요.');
+    if ((role === 'assist' || role === 'research') && !d.scoreAck) e('scoreAck', '성적 증빙 안내를 확인하고 체크해 주세요.');
     if (d.consent !== 'yes') e('consent', d.consent === 'no' ? '동의하지 않으면 지원서 접수와 전형 진행이 어려워요.' : '동의 여부를 골라 주세요.');
     if (role === 'assist' && !d.formDone) e('formDone', '면접 가능 시간 구글폼을 제출한 뒤 체크해 주세요.');
     if (role === 'editor' && !d.portfolioSent) e('portfolioSent', '포트폴리오(만든 영상)를 iseo@churrylab.com으로 메일로 보낸 뒤 체크해 주세요.');
